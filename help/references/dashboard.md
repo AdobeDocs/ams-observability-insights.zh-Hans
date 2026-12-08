@@ -40,7 +40,7 @@ ht-degree: 4%
 |                 | [13. 疑难解答](#13-troubleshooting) | 每个错误消息、其含义以及如何修复它 |
 |                 | [14. 附录](#14-appendix) | 限制、导出文件格式、单页备忘单 |
 
-&#x200B;# 开始使用
+# 开始使用
 
 ## &#x200B;1. SQL入门：遥测语言
 
@@ -71,7 +71,7 @@ SQL同时支持&#x200B;**事件查询**&#x200B;和&#x200B;**聚合查询**，前
 
 SQL可以查询四个系列的数据。 完整列表位于[数据字典](#5-data-dictionary)中。
 
-| 家庭 | 实体 | 典型问题 |
+| 系列 | 实体 | 典型问题 |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | **跟踪(APM)** | `Transaction` （入站请求）、`AppRequest` （请求+消息使用者）、`Span` （每个跨度） | 吞吐量、延迟、错误、Apdex、下游调用、AEM代码路径 |
 | **已监管的主机和运行时量度** | `CpuUtilization`、`MemoryUtilization`、`LoadAverage5m`、`DiskUtilization`、`NetworkReceiveRate`、`JvmHeapUsed`、`JvmThreadCount`、`DispatcherRequestRate`等 | 饱和度、容量、JVM运行状况、调度程序负载 |
@@ -371,7 +371,7 @@ SQL故意很小。 这保证了查询的安全性、快速性和租户隔离性�
 
 #### 步骤1：开始之前
 
-- **在租户切换器中选择单个客户**。 选择&#x200B;**所有帐户**&#x200B;时，**创建仪表板**&#x200B;被禁用。 无法针对演示租户运行SQL。
+- 在租户切换器中&#x200B;**Select单个客户**。 选择&#x200B;**所有帐户**&#x200B;时，**创建仪表板**&#x200B;被禁用。 无法针对演示租户运行SQL。
 - **角色。** 具有仪表板访问权限的任何人都可以添加、编辑和保存构件。 创建或编辑&#x200B;**变量**&#x200B;以及检查构件查询时，限制为&#x200B;**组织管理员**&#x200B;和&#x200B;**超级管理员**。
 
 #### 第2步：创建功能板
@@ -505,7 +505,7 @@ SQL故意很小。 这保证了查询的安全性、快速性和租户隔离性�
 
 [↑回顶部](#top)
 
-&#x200B;# 引用
+# 引用
 
 ## &#x200B;4. SQL引用
 
@@ -1194,7 +1194,7 @@ SELECT count(*) AS jcrCalls FROM Span WHERE jcr.operation != '' FACET jcr.operat
 
 [↑回顶部](#top)
 
-&#x200B;# 教程
+# 教程
 
 ## &#x200B;6. 教程1：您的第一个查询
 
@@ -1205,7 +1205,7 @@ SELECT count(*) AS jcrCalls FROM Span WHERE jcr.operation != '' FACET jcr.operat
 ### 开始之前
 
 - 您需要访问可观察性分析，并且至少要有一个客户租户发送跟踪或量度。
-- 在租户切换器中选择该&#x200B;**客户**。 选择&#x200B;**所有帐户**&#x200B;时，SQL未运行。
+- 租户切换器中&#x200B;**客户**&#x200B;的Select。 选择&#x200B;**所有帐户**&#x200B;时，SQL未运行。
 - 打开&#x200B;**浏览**&#x200B;并切换到&#x200B;**SQL**&#x200B;选项卡。 在每次查询后使用&#x200B;**运行** (⌘/Ctrl + Enter)。
 
 ### 6.1具有`SELECT`、`FROM`和`LIMIT`的查询事件
@@ -1660,7 +1660,7 @@ SELECT sum(duration) AS v FROM Transaction
 | 多个值`checkout`，`cart` | `'checkout', 'cart'` |
 | 数字`500` | `500` |
 | 包含`'`的值 | 转义为`''` |
-| 未选择任何内容 | 该构件等待并显示&#x200B;_为{{svc}}_&#x200B;选择一个值 |
+| 未选择任何内容 | 该构件等待并显示&#x200B;_Select的{{svc}}_&#x200B;值 |
 
 ```text
 WHERE service = {{svc}}            single select
@@ -1828,7 +1828,7 @@ SELECT percentile(duration, 95) AS p95 FROM Transaction FACET host ORDER BY p95 
 
 [↑回顶部](#top)
 
-&#x200B;# 示例
+# 示例
 
 ## &#x200B;10. 查询指南
 
@@ -2353,7 +2353,7 @@ SELECT latest(value) AS bytesUsed FROM MetricSum WHERE metric = 'jvm.memory.used
 
 ### 11.1 Golden Signals/SLO板
 
-**目标：**&#x200B;一个屏幕回答“平台当前是否正常？”  — 流量、错误、延迟、饱和度。
+**目标：**一个屏幕回答“平台当前是否正常？”  — 流量、错误、延迟、饱和度。
 **时间选取器：**&#x200B;最近1小时（事件）或24小时（每日审阅）。
 
 ```text
@@ -2679,7 +2679,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE s
 
 ### 11.5 AEM创作/发布/Dispatcher展示板
 
-**目标：**&#x200B;按层分组的AEM操作展示板，镜像经典New Relic AEM布局。
+**目标：**按层分组的AEM操作展示板，镜像经典New Relic AEM布局。
 使用名为`PUBLISH`、`AUTHOR`、`DISPATCHER`的&#x200B;**节标题**&#x200B;和带`- PUBLISH` / `- AUTHOR`的结尾小组件标题以获取颜色提示。
 
 ```text
@@ -2834,7 +2834,7 @@ SELECT percentOfTotal(duration) AS timeShare FROM Span WHERE sling.servlet != ''
 
 ### 11.6基础架构容量板
 
-**目标：**&#x200B;跨主机进行容量规划和饱和度搜索。
+**目标：**跨主机进行容量规划和饱和度搜索。
 **时间选择器：** 7天用于趋势（汇总可以快速完成），1小时用于事件。
 
 ```text
@@ -3385,7 +3385,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 
 [↑回顶部](#top)
 
-&#x200B;# 操作
+# 操作
 
 ## &#x200B;12. 性能
 
@@ -3446,7 +3446,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 | `Query 'x' must select exactly one metric…` | 子查询有两个聚合 | 每个子查询一个聚合。 |
 | `Unknown query name 'x' - must be one of: …` | 公式引用缺少的名称 | 完全匹配名称（区分大小写）。 |
 | **保存失败** | 构件查询在服务器端无效（通常为`{{var}}`） | 打开每个最近编辑的小组件并&#x200B;**运行**&#x200B;它；修复或删除无效的小组件。 |
-| _选择{{x}}_&#x200B;的值 | 变量无选择项 | 在变量栏中选取一个值。 |
+| _Select{{x}}_&#x200B;的值 | 变量无选择项 | 在变量栏中选取一个值。 |
 | _过去……无活动_ | 窗口中没有行 | 扩大窗口；使用发现查询（[数据发现](#101-data-discovery)）验证筛选器。 |
 | 线条破碎为点 | 存储段小于数据节奏 | 使用`TIMESERIES AUTO` （≥2分钟）或条形图。 |
 | Facet显示空字符串组 | 某些行上缺少属性 | 添加`WHERE attr != ''`。 |
