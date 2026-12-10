@@ -12,7 +12,7 @@ feature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: e0cc17c9d725cad021ba99da4332bca176eae6db
+source-git-commit: cad98d9f9730d57443e35b7fe1ef10cea58aabe8
 workflow-type: tm+mt
 source-wordcount: '741'
 ht-degree: 0%
@@ -26,7 +26,7 @@ ht-degree: 0%
 
 ## 可观察性分析白皮书
 
-[下载可观察性分析白皮书](v2-assets/Observability_Insights_Overview.pdf)
+[下载可观察性分析白皮书](v2-assets/Observability_Insights_Overview1.pdf)
 
 ## 为什么团队使用可观察性洞察？ {#why-teams-use-observability-insights}
 
